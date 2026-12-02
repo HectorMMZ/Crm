@@ -7,8 +7,13 @@ namespace Crm.Maui
         public AppShell()
         {
             InitializeComponent();
-            //Registramos las rutas que estan en la jerarquia visual sheell
-            Routing.RegisterRoute(nameof (CustomerEditPage), typeof(CustomerEditPage));
+            // Registramos las rutas que estan en la jerarquia visual shell
+            Routing.RegisterRoute(
+                nameof (CustomerEditPage),
+                typeof(CustomerEditPage));
+            Routing.RegisterRoute(
+                nameof(CustomerDetailPage),
+                typeof (CustomerDetailPage));
         }
     }
 }

@@ -43,18 +43,28 @@
                                     CommandParameter="{Binding}"/>
                             </SwipeView.RightItems>
 
-                            <Grid RowDefinitions=" auto,auto"
+                            <Grid 
+                              RowDefinitions=" auto,auto"
                               Padding="10">
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding 
+                                        Path=BindingContext.ShowDetailCommand,
+                                        Source={RelativeSource Mode=FindAncestor,
+                                        AncestorType={x:Type CollectionView}}}"
+                                        CommandParameter="{Binding}"/>
+                                </Grid.GestureRecognizers>
+                                
                                 <Label 
-                                Grid.Row="0"
-                                Text="{Binding Path=FullName}"
-                                TextColor="Black"
-                                FontAttributes="Bold"
-                                />
+                                    Grid.Row="0"
+                                    Text="{Binding Path=FullName}"
+                                    TextColor="Black"
+                                    FontAttributes="Bold"/>
                                 <Label
-                                Grid.Row="1"
-                                Text="{Binding Path=Email}"
-                                TextColor="DarkBlue"/>
+                                    Grid.Row="1"
+                                    Text="{Binding Path=Email}"
+                                    TextColor="DarkBlue"/>
                             </Grid>
                         </SwipeView>
                     </DataTemplate>
